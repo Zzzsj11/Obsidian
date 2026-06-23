@@ -4,77 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "2a8a410617923ab1",
+        "id": "69cb0b372605324c",
         "type": "tabs",
         "children": [
           {
-            "id": "44bdc63330448cf1",
+            "id": "623814472fa045c3",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Obsidian.md",
+                "file": "Agent八股/Agent.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Obsidian"
-            }
-          },
-          {
-            "id": "99f1633976ca62e4",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "三大运动定律.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "三大运动定律"
-            }
-          },
-          {
-            "id": "f99cee9651c2fcfa",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "惯性定律.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "惯性定律"
-            }
-          },
-          {
-            "id": "46f8372c74d93125",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "惯性定律.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "惯性定律"
+              "title": "Agent"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "vertical"
@@ -147,17 +94,17 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "惯性定律.md",
+                "file": "Agent八股/Agent.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
                 "showSearch": false,
                 "searchQuery": "",
                 "backlinkCollapsed": false,
-                "unlinkedCollapsed": true
+                "unlinkedCollapsed": false
               },
               "icon": "links-coming-in",
-              "title": "惯性定律 的反向链接列表"
+              "title": "Agent 的反向链接列表"
             }
           },
           {
@@ -166,11 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "Agent八股/Agent.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "出链"
+              "title": "Agent 的出链列表"
             }
           },
           {
@@ -201,26 +149,13 @@
               "icon": "lucide-archive",
               "title": "添加笔记属性"
             }
-          },
-          {
-            "id": "15442e7f7beb1b98",
-            "type": "leaf",
-            "state": {
-              "type": "outline",
-              "state": {
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "大纲"
-            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 286.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -233,13 +168,20 @@
       "bases:新建数据库": false
     }
   },
-  "active": "46f8372c74d93125",
+  "active": "623814472fa045c3",
   "lastOpenFiles": [
+    "Agent八股/Transformer.md",
+    "Agent八股/Agent.md",
     "实习日记.md",
-    "课题说明.md",
-    "Learn.md",
     "三大运动定律.md",
     "惯性定律.md",
-    "Obsidian.md"
+    "Obsidian.md",
+    "Learn.md",
+    "课题说明.md",
+    "未命名 2.base",
+    "未命名 1.base",
+    "未命名.base",
+    "Agent八股",
+    "未命名.canvas"
   ]
 }
