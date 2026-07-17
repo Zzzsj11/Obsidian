@@ -1,6 +1,10 @@
 # 动态规划
 
-- 背包问题中：**如果求组合数就是外层for循环遍历物品，内层for遍历背包**。**如果求排列数就是外层for遍历背包，内层for循环遍历物品**。
+- **一维 0-1 背包**：先物品，后背包，背包逆序。
+- **一维完全背包求最值**：谁先谁后都可以，背包正序。
+- **一维完全背包求组合**：先物品，后背包，背包正序。
+- **一维完全背包求排列**：先背包，后物品，背包正序。
+- **二维背包**：谁先谁后都可以。
 
 ## 70.爬楼梯
 
@@ -127,7 +131,7 @@ class Solution:
         result = 1
         for i in range(1,len(nums)):
             for j in range(i):
-                if nums[i]>nums[j]:
+                if nums[i]>nums[j]:#大的话说明递增
                     dp[i] = max(dp[i],dp[j]+1)
             result = max(result,dp[i])
         return result
@@ -139,15 +143,76 @@ class Solution:
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
         n = len(nums)
-        f_max = [0] * n
+        f_max = [0] * n#初始化为0一遍后面的推导
         f_min = [0] * n
         f_max[0] = f_min[0] = nums[0]
         for i in range(1, n):
             x = nums[i]
             # 把 x 加到右端点为 i-1 的（乘积最大/最小）子数组后面，
             # 或者单独组成一个子数组，只有 x 一个元素
-            f_max[i] = max(f_max[i - 1] * x, f_min[i - 1] * x, x)
+            f_max[i] = max(f_max[i - 1] * x, f_min[i - 1] * x, x)#因为可能出现负数的情况
             f_min[i] = min(f_max[i - 1] * x, f_min[i - 1] * x, x)
         return max(f_max)
+```
+
+## 416.分割等和子集
+
+- **0-1 背包**：先物后包-背包逆序(防止复用)。
+
+```python3
+class Solution:
+    def canPartition(self, nums: List[int]) -> bool:
+        if sum(nums) % 2 != 0:
+            return False
+        target = sum(nums) // 2
+        dp = [0] * (target + 1)
+        for num in nums:
+            for j in range(target, num-1, -1):
+                dp[j] = max(dp[j], dp[j-num] + num)
+        return dp[-1] == target
+```
+
+## 32.最长有效括号
+
+- 栈解法
+
+```python3
+class Solution:
+    def longestValidParentheses(self, s: str) -> int:
+        stack = [-1]  # 预置参照物，用于计算从开头开始的有效长度
+        result = 0
+        
+        for i, c in enumerate(s):
+            if c == '(':
+                stack.append(i)  # 左括号下标入栈，等待匹配
+            else:
+                stack.pop()      # 遇到右括号，弹出栈顶（可能是左括号，也可能是参照物）
+                if not stack:    # 如果栈空了，说明当前右括号无法匹配
+                    stack.append(i)  # 将当前下标作为新的“不合法基准点”
+                else:
+                    # 栈不为空，计算当前有效长度 = 当前下标 - 栈顶下标
+                    result = max(result, i - stack[-1])
+                    
+        return result
+```
+
+------
+
+- 多维动态规划
+
+## 62.不同路径
+
+```python3
+class Solution:
+    def uniquePaths(self, m: int, n: int) -> int:
+        dp = [[0]*n for _ in range(m)]
+        for i in range(m):
+            dp[i][0] = 1
+        for j in range(n):
+            dp[0][j] = 1
+        for i in range(1,m):
+            for j in range(1,n):
+                dp[i][j] = dp[i-1][j]+dp[i][j-1]
+        return dp[m-1][n-1]
 ```
 
