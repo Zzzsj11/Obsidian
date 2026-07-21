@@ -207,12 +207,84 @@ class Solution:
     def uniquePaths(self, m: int, n: int) -> int:
         dp = [[0]*n for _ in range(m)]
         for i in range(m):
-            dp[i][0] = 1
+            dp[i][0] = 1 #向下
         for j in range(n):
-            dp[0][j] = 1
+            dp[0][j] = 1#向右
         for i in range(1,m):
             for j in range(1,n):
                 dp[i][j] = dp[i-1][j]+dp[i][j-1]
         return dp[m-1][n-1]
 ```
+
+## 64.最小路径和
+
+```python3
+class Solution:
+    def minPathSum(self, grid: List[List[int]]) -> int:
+        n = len(grid)
+        m = len(grid[0])
+        for i in range(n):
+            for j in range(m):
+                if i==j==0: continue #起点不计算
+                elif i==0:grid[i][j] = grid[i][j-1]+grid[i][j]
+                elif j==0:grid[i][j] = grid[i-1][j]+grid[i][j]
+                else: grid[i][j] = min(grid[i - 1][j], grid[i][j - 1]) + grid[i][j]
+        return grid[-1][-1]   
+```
+
+## 5.最长回文子串
+
+```python3
+class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        dp = [[False] * len(s) for _ in range(len(s))]#表示区间范围[i,j] （注意是左闭右闭）的子串是否是回文子串
+        left,right,maxlen=0,0,0
+        for i in range(len(s)-1, -1, -1): #注意遍历顺序 想要知道[i,j]先知道[i+1,j-1]的结果
+            for j in range(i, len(s)):
+                if s[i] == s[j]:
+                    if j - i <= 1: #情况一 和 情况二
+                        dp[i][j] = True
+                    elif dp[i+1][j-1]:dp[i][j]=True 
+                if dp[i][j] and j - i + 1 > maxlen:
+                    maxlen = j - i + 1
+                    left = i
+                    right = j
+        return s[left:right+1]
+```
+
+## 1143.最长公共子序列
+
+```python3
+class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        dp = [[0] * (len(text2)+1) for _ in range(len(text1)+1)] #dp[i][j]：长度为[0, i - 1]的字符串text1与长度为[0, j - 1]的字符串text2的最长公共子序列为dp[i][j]
+        for i in range(1,len(text1)+1):
+            for j in range(1,len(text2)+1):
+                if text1[i-1] == text2[j-1]:
+                    dp[i][j] = dp[i-1][j-1]+1
+                else:
+                    dp[i][j] = max(dp[i-1][j],dp[i][j-1])
+        return dp[-1][-1]
+```
+
+## 72.编辑距离
+
+```python3
+class Solution:
+    def minDistance(self, word1: str, word2: str) -> int:
+        dp = [[0]*(len(word2)+1) for _ in range(len(word1)+1)] #dp[i][j] 表示以下标i-1为结尾的字符串word1，和以下标j-1为结尾的字符串word2，最近编辑距离为dp[i][j]。
+        for i in range(len(word1)+1):
+            dp[i][0]=i
+        for j in range(len(word2)+1):
+            dp[0][j]=j
+        for i in range(1, len(word1)+1):
+            for j in range(1, len(word2)+1):
+                if word1[i-1] == word2[j-1]:#不用任何编辑
+                    dp[i][j]=dp[i-1][j-1]
+                else:
+                    dp[i][j]=min(dp[i-1][j-1],dp[i-1][j],dp[i][j-1])+1#以下标i - 2为结尾的word1 与 j-1为结尾的word2的最近编辑距离
+        return dp[-1][-1]
+```
+
+
 
